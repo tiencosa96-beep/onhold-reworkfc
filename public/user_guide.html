@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng Dẫn Sử Dụng IPQC — FGs Onhold &amp; Rework</title>
+  <!-- Tải Tailwind CSS & Font Inter -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Thiết lập font mặc định và quy tắc in/lưu PDF gọn trang */
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+    @media print {
+      body { background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        page-break-after: always;
+      }
+      .print-card:last-child { page-break-after: auto; }
+      .phone-frame { box-shadow: none !important; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased overflow-x-hidden">
+
+  <!-- Thanh điều hướng cố định phía trên (ẩn khi In/Lưu PDF) -->
+  <header class="no-print sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-white/10 text-white px-3 py-2.5 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Nút quay lại Web App chính -->
+        <button type="button" id="btnBackToApp" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:scale-95 transition border border-white/20 text-white text-xs font-bold px-3 py-2 rounded-full cursor-pointer shrink-0">
+          <span>&larr;</span>
+          <span>Về App</span>
+        </button>
+        <div class="bg-blue-600 text-white font-black text-[11px] px-2.5 py-1.5 rounded-lg tracking-wide shrink-0">IPQC</div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm leading-tight truncate">Hướng Dẫn Sử Dụng (User Guide)</div>
+          <div class="text-[11px] text-slate-400 truncate">FGs Onhold &amp; Rework • Minh họa màn hình thực tế</div>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5">
+        <a href="#muc1" class="text-[11.5px] font-bold text-slate-200 bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 py-1.5 rounded-full transition">1. Tìm kiếm</a>
+        <a href="#muc2" class="text-[11.5px] font-bold text-slate-200 bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 py-1.5 rounded-full transition">2. Tạo mới</a>
+        <a href="#muc3" class="text-[11.5px] font-bold text-slate-200 bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 py-1.5 rounded-full transition">3. Rework</a>
+        <a href="#muc4" class="text-[11.5px] font-bold text-slate-200 bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 py-1.5 rounded-full transition">4. Release</a>
+        <a href="#muc5" class="text-[11.5px] font-bold text-slate-200 bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 py-1.5 rounded-full transition">5. Tách Pallet</a>
+        <a href="#muc6" class="text-[11.5px] font-bold text-amber-300 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 px-2.5 py-1.5 rounded-full transition">6. Thống kê BI</a>
+        <button type="button" id="btnPrintGuide" class="inline-flex items-center gap-1 bg-green-600 hover:bg-green-500 active:scale-95 transition text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full cursor-pointer shadow-sm">
+          <span>&#128424;</span>
+          <span>In / Lưu PDF</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-4 py-5 pb-14 flex flex-col gap-6">
+
+    <!-- Banner mở đầu & Chú giải 4 trạng thái -->
+    <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 text-white rounded-2xl p-5 sm:p-6 shadow-lg">
+      <h1 class="text-lg sm:text-xl font-extrabold tracking-tight m-0">HƯỚNG DẪN THAO TÁC NHANH CHO IPQC</h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+        Tài liệu hướng dẫn 5 nghiệp vụ tác nghiệp ngoài chuyền trên ứng dụng <strong>IPQC FGs Onhold &amp; Rework</strong> (bản cập nhật mới nhất). Các số tròn màu đỏ trên hướng dẫn khớp đúng vị trí nút bấm trong hình điện thoại minh họa.
+      </p>
+      <div class="mt-3.5 pt-3.5 border-t border-white/15 flex flex-wrap items-center gap-2.5 text-xs text-slate-200">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-rose-600 text-white font-black text-[11px] shadow">1</span>
+          <span>Vị trí thao tác trên màn hình</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-red-700">ONHOLD</span>
+          <span>Chưa xử lý</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-700">REWORK</span>
+          <span>Đang Rework</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-green-100 text-green-700">DONE</span>
+          <span>Xong (có Rework)</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-100 text-teal-800">RELEASE</span>
+          <span>Xong 100% Release</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MỤC 1: XEM BẢNG TỔNG QUAN & TÌM KIẾM HỒ SƠ (TAB REWORK)               -->
+    <!-- ===================================================================== -->
+    <article id="muc1" class="print-card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm scroll-mt-20">
+      <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-black text-sm flex items-center justify-center shrink-0">1</span>
+          <h2 class="text-base sm:text-[17px] font-extrabold text-slate-900 m-0">Xem danh sách tồn &amp; Tìm kiếm hồ sơ (Tab Rework)</h2>
+        </div>
+        <span class="text-[11px] font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">Màn hình chính</span>
+      </div>
+
+      <div class="p-4 sm:p-5 flex flex-col gap-6">
+        <!-- 1.1 Bảng tổng quan 1 dòng/Model -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 m-0">1.1. Bảng Tổng quan (gộp 1 dòng / Model) &amp; Tìm kiếm Tên lỗi</h3>
+            <ul class="flex flex-col gap-2.5 text-[13.5px] text-slate-800 list-none p-0 m-0">
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">1</span>
+                <div>
+                  <strong>Ô Tìm kiếm đa trường &amp; Nút tải lại (&#8635;):</strong> Gõ <strong>Model</strong>, <strong>Job</strong>, <strong>số Pallet</strong> (VD: <code class="bg-slate-100 px-1 rounded text-xs">2A</code>), <strong>Tên lỗi</strong> (VD: <code class="bg-slate-100 px-1 rounded text-xs">Shortage pole</code>), <strong>Part Number</strong> hoặc <strong>số SN</strong> để lọc thẻ xử lý. Bấm <strong>&#8635;</strong> để tải ngay dữ liệu mới nhất.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">2</span>
+                <div>
+                  <strong>3 nút lọc nhanh:</strong> Chuyển giữa <strong>Onhold / RW</strong> (đang còn tồn), <strong>Phát sinh</strong> (có lỗi mới phát sinh lúc rework) và <strong>Đã xong</strong> (lô đã đóng 100%).
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">3</span>
+                <div>
+                  <strong>Bảng Tổng quan Master Data (nâng cấp):</strong> Khi ô tìm kiếm trống, mỗi <strong>Model chỉ gom thành 1 dòng duy nhất</strong> với 5 cột gọn không cần cuộn ngang: <em>Model | Job | Pallet | Onhold | Còn lại</em>, và tự đồng bộ ngầm mỗi <strong>15 giây</strong> (<span class="text-green-700 font-bold">● Auto</span>).
+                </div>
+              </li>
+            </ul>
+
+            <!-- Bảng giải thích 4 trạng thái Pallet mới -->
+            <div class="mt-1 bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Phân biệt 4 trạng thái Pallet / Hồ sơ</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div class="bg-white border border-slate-200 rounded-lg p-2 flex items-start gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-red-700 shrink-0">ONHOLD</span>
+                  <span class="text-slate-700">Chưa làm gì, tất cả các lỗi đều đang chờ.</span>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-2 flex items-start gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-700 shrink-0">REWORK</span>
+                  <span class="text-slate-700">Đã có ≥ 1 lượt Rework nhưng vẫn còn lỗi tồn.</span>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-2 flex items-start gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-green-100 text-green-700 shrink-0">DONE</span>
+                  <span class="text-slate-700">Xong hết tất cả lỗi, trong đó có ≥ 1 lỗi Rework.</span>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-2 flex items-start gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-100 text-teal-800 shrink-0">RELEASE</span>
+                  <span class="text-slate-700">Đã đóng 100% tất cả lỗi bằng hình thức Release.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Minh họa điện thoại 1A -->
+          <div class="lg:col-span-5 flex flex-col items-center gap-2">
+            <div class="phone-frame w-full max-w-[360px] bg-[#f2f2f7] border-[5px] border-slate-800 rounded-[26px] overflow-hidden shadow-xl text-xs">
+              <!-- Mock Header -->
+              <div class="bg-slate-900 text-white px-3 py-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-[10px] font-black">IPQC</div>
+                  <div>
+                    <div class="text-xs font-extrabold leading-tight">FGs Onhold &amp; Rework</div>
+                    <div class="text-[9.5px] text-slate-400">Model • Job • Pallet Control</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="flex items-center justify-end gap-1">
+                    <span class="inline-block text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-blue-500/30 border border-blue-400/40">HDSD</span>
+                    <span class="inline-block text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/20">Đăng xuất</span>
+                  </div>
+                  <div class="text-[9px] text-slate-300 mt-0.5">[633203] Levi Tiến</div>
+                </div>
+              </div>
+              <!-- Mock Body -->
+              <div class="p-2.5 flex flex-col gap-2">
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-400 flex items-center justify-between">
+                    <span class="truncate">&#128269; Tìm Model, Job, Pallet, Tên lỗi...</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[10px] shrink-0">1</span>
+                  </div>
+                  <div class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center font-bold text-slate-700">&#8635;</div>
+                </div>
+                <div class="grid grid-cols-3 gap-1 bg-slate-200 p-0.5 rounded-lg text-[10.5px] font-bold text-slate-500 text-center">
+                  <div class="bg-white text-slate-900 rounded-md py-1 shadow-sm flex items-center justify-center gap-1">
+                    <span>Onhold / RW</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">2</span>
+                  </div>
+                  <div class="py-1">Phát sinh</div>
+                  <div class="py-1">Đã xong</div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-2 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between text-[10px] font-extrabold text-slate-500">
+                    <span class="inline-flex items-center gap-1">
+                      <span>TỔNG QUAN MASTER DATA</span>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-green-50 border border-green-200 text-green-700 font-bold text-[9px]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-600"></span>Auto 12:30
+                      </span>
+                      <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">3</span>
+                    </span>
+                    <span class="text-blue-600">2 MODEL</span>
+                  </div>
+                  <table class="w-full border-collapse border border-slate-200 rounded-lg overflow-hidden text-[10.5px]">
+                    <thead class="bg-slate-50 text-slate-500">
+                      <tr>
+                        <th class="p-1.5 text-left font-extrabold">Model</th>
+                        <th class="p-1.5 text-left font-extrabold">Job</th>
+                        <th class="p-1.5 text-left font-extrabold">Pallet</th>
+                        <th class="p-1.5 text-center font-extrabold">Onhold</th>
+                        <th class="p-1.5 text-right font-extrabold">Còn lại</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                      <tr>
+                        <td class="p-1.5 font-extrabold text-slate-900">025790002</td>
+                        <td class="p-1.5"><span class="px-1.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-extrabold text-[9.5px]">3, 4</span></td>
+                        <td class="p-1.5 font-semibold">1A-3A, 7A</td>
+                        <td class="p-1.5 text-center font-bold">120</td>
+                        <td class="p-1.5 text-right font-extrabold text-red-600">56</td>
+                      </tr>
+                      <tr>
+                        <td class="p-1.5 font-extrabold text-slate-900">011284020</td>
+                        <td class="p-1.5"><span class="px-1.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-extrabold text-[9.5px]">12</span></td>
+                        <td class="p-1.5 font-semibold">5A-6A</td>
+                        <td class="p-1.5 text-center font-bold">60</td>
+                        <td class="p-1.5 text-right font-extrabold text-red-600">60</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <!-- Bottom Nav (Chỉ 2 tab của User thường) -->
+              <div class="bg-white border-t border-slate-200 grid grid-cols-2 py-1.5 text-center text-[10px] font-bold">
+                <div class="text-blue-600">&#128295; Rework</div>
+                <div class="text-slate-500">&#10133; Tạo mới</div>
+              </div>
+            </div>
+            <div class="text-[11.5px] font-bold text-slate-500 text-center">Hình 1A: Bảng Tổng quan 5 cột gộp 1 dòng/Model</div>
+          </div>
+        </div>
+
+        <!-- 1.2 Thẻ kết quả & Truy xuất 2 cấp -->
+        <div class="pt-5 border-t border-dashed border-slate-300 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 m-0">1.2. Thẻ tìm kiếm (nhãn Job rõ ràng) &amp; Truy xuất 2 cấp</h3>
+            <ul class="flex flex-col gap-2.5 text-[13.5px] text-slate-800 list-none p-0 m-0">
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">4</span>
+                <div>
+                  <strong>Cấp 1 — Danh sách Pallet &amp; Tìm theo Tên lỗi:</strong> Chạm vào thẻ kết quả (nhãn Job hiển thị rõ <span class="px-1.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-extrabold text-[10px]">Job 45</span>) để mở danh sách Pallet. Thanh tìm kiếm bên trên hỗ trợ tìm nhanh theo <strong>Pallet, Job hoặc Tên lỗi</strong>, tách rõ 2 tab <strong>Onhold (n)</strong> / <strong>Done (n)</strong>.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">5</span>
+                <div>
+                  <strong>Cấp 2 — Chi tiết Pallet:</strong> Chạm vào thẻ Pallet bất kỳ để mở chi tiết các lỗi, thẻ <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-extrabold text-[10.5px]">Part</span>, <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-extrabold text-[10.5px]">Thiếu lẻ</span>, danh sách <strong>SN</strong> (nếu có) và lịch sử từng lượt <code class="bg-slate-100 px-1 rounded text-xs">L1, L2...</code>.
+                  <span class="block text-xs text-slate-600 mt-1">Vị trí nút cố định: <strong>Release</strong> nằm bên TRÁI, <strong>Rework / Rework tất cả</strong> nằm bên PHẢI, và nút cam <strong>Tách Pallet / Gom lỗi &amp; Bù hàng</strong> ở ngay bên dưới.</span>
+                </div>
+              </li>
+            </ul>
+            <div class="bg-blue-50 border border-blue-200 border-l-4 border-l-blue-600 rounded-xl px-3 py-2.5 text-xs text-blue-950">
+              <strong>Mẹo tìm chính xác Pallet:</strong> Gõ <code class="bg-white px-1 rounded font-bold">2</code> hoặc <code class="bg-white px-1 rounded font-bold">2A</code> hệ thống chỉ trả về đúng Pallet 2A (không lẫn sang 12A hay 20A).
+            </div>
+          </div>
+
+          <!-- Minh họa điện thoại 1B -->
+          <div class="lg:col-span-5 flex flex-col items-center gap-2">
+            <div class="phone-frame w-full max-w-[360px] bg-[#f2f2f7] border-[5px] border-slate-800 rounded-[26px] overflow-hidden shadow-xl text-xs">
+              <div class="bg-white px-3 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                  <div class="font-extrabold text-[13px] text-slate-900">025790002 • Job 45</div>
+                  <div class="text-[10.5px] text-slate-500">D4/5-01 • SV061 • Còn 2/3 pallet</div>
+                </div>
+                <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 font-bold flex items-center justify-center text-[10px]">&#10005;</span>
+              </div>
+              <div class="p-2.5 flex flex-col gap-2">
+                <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-400 flex items-center justify-between">
+                  <span>&#128269; Tìm Pallet, Job, Tên lỗi...</span>
+                  <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[10px]">4</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1 bg-slate-200 p-0.5 rounded-lg text-[10.5px] font-bold text-center">
+                  <div class="bg-white text-slate-900 rounded-md py-1 shadow-sm">Onhold (2)</div>
+                  <div class="text-slate-500 py-1">Done (1)</div>
+                </div>
+                <div class="bg-white border-2 border-dashed border-rose-400 rounded-xl p-2 flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <strong class="text-slate-900">Pallet 7A</strong>
+                      <span class="px-1.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-extrabold text-[9.5px]">Job 45</span>
+                      <span class="text-[10.5px] text-slate-500">60 pcs</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-extrabold text-[9.5px]">ONHOLD (2)</span>
+                  </div>
+                  <div class="flex justify-between text-[11px]">
+                    <span class="truncate"><span class="inline-block w-1.5 h-1.5 rounded-full bg-red-600 mr-1"></span>Shortage floor head <span class="px-1 py-0.2 rounded bg-sky-100 text-sky-800 font-bold text-[9px]">460092001</span></span>
+                    <strong class="text-red-600 shrink-0 ml-1">Còn 3</strong>
+                  </div>
+                  <div class="flex justify-between text-[11px]">
+                    <span class="truncate"><span class="inline-block w-1.5 h-1.5 rounded-full bg-red-600 mr-1"></span>Shortage pole</span>
+                    <strong class="text-red-600 shrink-0 ml-1">Còn 60</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-blue-600 font-extrabold text-[11.5px]">&#8595; Chạm Pallet 7A mở Cấp 2 (Chi tiết) &#8595;</div>
+
+            <div class="phone-frame w-full max-w-[360px] bg-[#f2f2f7] border-[5px] border-slate-800 rounded-[26px] overflow-hidden shadow-xl text-xs">
+              <div class="p-2.5 flex flex-col gap-2">
+                <div class="text-blue-600 font-bold text-[11px]">&larr; Danh sách Pallet</div>
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <strong class="text-slate-900">Pallet 7A</strong>
+                      <span class="px-1.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-extrabold text-[9.5px]">Job 45</span>
+                      <span class="text-[10.5px] text-slate-500">60 pcs</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-extrabold text-[9.5px]">ONHOLD (2 lỗi)</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div class="bg-green-50 text-green-700 border border-green-300 rounded-lg py-1.5 text-center font-extrabold text-[11px]">Release</div>
+                    <div class="bg-green-600 text-white rounded-lg py-1.5 text-center font-extrabold text-[11px]">Rework tất cả</div>
+                  </div>
+                  <div class="bg-orange-50 text-orange-700 border border-orange-300 rounded-lg py-1.5 text-center font-extrabold text-[11px] flex items-center justify-center gap-1">
+                    <span>Tách Pallet / Gom lỗi &amp; Bù hàng</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">5</span>
+                  </div>
+                  <div class="border-t border-slate-100 pt-2 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-extrabold text-[11.5px] text-slate-900">Shortage floor head</div>
+                      <div class="flex flex-wrap gap-1 mt-0.5">
+                        <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold text-[9.5px]">Part: 460092001</span>
+                        <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[9.5px]">Thiếu lẻ: 3 pcs</span>
+                      </div>
+                      <div class="text-[10.5px] text-slate-500 mt-0.5">Còn <strong class="text-red-600">3</strong> / 3 pcs</div>
+                    </div>
+                    <span class="bg-blue-600 text-white rounded-lg px-2.5 py-1.5 font-bold text-[10.5px] shrink-0">Rework</span>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[10.5px] text-slate-700">
+                    <strong>SN (3):</strong> SN2611001, SN2611002, SN2611003
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="text-[11.5px] font-bold text-slate-500 text-center">Hình 1B: Truy xuất Cấp 1 ➔ Cấp 2 (Chi tiết Pallet)</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- MỤC 2: TẠO PHIẾU ONHOLD MỚI, CHUẨN HÓA & TẠO TIẾP HỒ SƠ TƯƠNG TỰ      -->
+    <!-- ===================================================================== -->
+    <article id="muc2" class="print-card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm scroll-mt-20">
+      <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-black text-sm flex items-center justify-center shrink-0">2</span>
+          <h2 class="text-base sm:text-[17px] font-extrabold text-slate-900 m-0">Tạo phiếu Onhold mới &amp; Tạo tiếp hồ sơ tương tự (Tab Tạo mới)</h2>
+        </div>
+        <span class="text-[11px] font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">Chuẩn hóa &amp; Clone nhanh</span>
+      </div>
+
+      <div class="p-4 sm:p-5 flex flex-col gap-6">
+        <!-- 2.1 Model, Job & Pallet Smart Warning -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 m-0">2.1. Nhập Model, Quy tắc Job &amp; Cảnh báo lệch SL Pallet</h3>
+            <ul class="flex flex-col gap-2.5 text-[13.5px] text-slate-800 list-none p-0 m-0">
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">1</span>
+                <div>
+                  <strong>Model &amp; Gợi ý Job đang mở:</strong> Chọn Line, Ca và nhập đúng mã Model (ô chuyển viền xanh <span class="text-green-700 font-bold">✓ Product • BU</span>). Nếu Model có Job đang mở Onhold, bấm vào nút gợi ý bên dưới để chọn nhanh.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">2</span>
+                <div>
+                  <strong>Quy tắc nhập Job chuẩn (Mới):</strong>
+                  <span class="block text-xs text-slate-600 mt-0.5">• Chỉ nhập <strong>1 Job duy nhất</strong> (gõ <code class="bg-slate-100 px-1 rounded">,</code> <code class="bg-slate-100 px-1 rounded">;</code> <code class="bg-slate-100 px-1 rounded">+</code> hoặc chữ <code class="bg-slate-100 px-1 rounded">và</code> sẽ báo đỏ &amp; khóa nút tạo).</span>
+                  <span class="block text-xs text-slate-600 mt-0.5">• Gõ <code class="bg-slate-100 px-1 rounded">Job 1</code> hệ thống tự cắt chữ "Job" chỉ lưu số <code class="bg-slate-100 px-1 rounded">1</code>; Job từ 1–9 chỉ nhập <strong>1–9</strong> (gõ <code class="bg-slate-100 px-1 rounded">01</code>–<code class="bg-slate-100 px-1 rounded">09</code> tự bỏ số 0 ở đầu). <strong>Không có Job 0</strong> (gõ <code class="bg-slate-100 px-1 rounded">0</code> sẽ bị chặn).</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">3</span>
+                <div>
+                  <strong>Dải Pallet tự thêm chữ "A" &amp; Xử lý dải sai (Mới):</strong> Nhập số thuần (VD: <code class="bg-slate-100 px-1 rounded">1-3</code> hoặc <code class="bg-slate-100 px-1 rounded">1, 5</code>) sẽ tự thêm chữ <strong>A</strong> thành <code class="bg-slate-100 px-1 rounded">1A, 2A, 3A</code> (nếu gõ <code class="bg-slate-100 px-1 rounded">1B</code> thì giữ nguyên). Nhập dải ngược (VD: <code class="bg-slate-100 px-1 rounded">3A-1A</code>) sẽ báo lỗi đỏ; khác hậu tố (<code class="bg-slate-100 px-1 rounded">1B-3A</code>) tự tách thành từng Pallet đơn lẻ.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">4</span>
+                <div>
+                  <strong>Không tự chia đều &amp; Smart Warning lệch SL (Mới):</strong>
+                  <span class="block text-xs text-slate-600 mt-0.5">• Bạn có thể <strong>bỏ trống Tổng SL</strong> rồi nhập thẳng số lượng từng Pallet (VD: 30, 30, 6) để tự cộng dồn lên Tổng SL — hoặc nhập Tổng SL + SL/Pallet chẵn rồi sửa Pallet lẻ.</span>
+                  <span class="block text-xs text-slate-600 mt-0.5">• <strong>Tổng các ô Pallet bắt buộc khớp đúng Tổng SL:</strong> khớp nhau thì ẩn sạch thông báo; nếu thiếu báo <span class="text-red-700 font-bold">⚠️ Đang thiếu X pcs...</span>, nếu dư báo <span class="text-red-700 font-bold">❌ Vượt quá X pcs.</span> và tự khóa nút Xác Nhận.</span>
+                </div>
+              </li>
+            </ul>
+            <div class="bg-amber-50 border border-amber-200 border-l-4 border-l-amber-500 rounded-xl px-3 py-2 text-xs text-amber-950">
+              <strong>Tự làm sạch dữ liệu:</strong> Mọi ô nhập đều tự cắt khoảng trắng thừa 2 đầu và tự chặn ký tự đặc biệt ở các ô mã (Model, Job, Pallet, Part Number).
+            </div>
+          </div>
+
+          <!-- Minh họa điện thoại 2A -->
+          <div class="lg:col-span-5 flex flex-col items-center gap-2">
+            <div class="phone-frame w-full max-w-[360px] bg-[#f2f2f7] border-[5px] border-slate-800 rounded-[26px] overflow-hidden shadow-xl text-xs">
+              <div class="p-2.5 flex flex-col gap-2">
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-col gap-2">
+                  <div class="text-[10px] font-extrabold text-slate-500 uppercase">Thông tin Model &amp; Job</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div>
+                      <div class="text-[10px] font-bold mb-0.5">Line <span class="text-red-600">*</span></div>
+                      <div class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white flex justify-between"><span>D4/5-01</span><span>&#9662;</span></div>
+                    </div>
+                    <div>
+                      <div class="text-[10px] font-bold mb-0.5">Ca <span class="text-red-600">*</span></div>
+                      <div class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white flex justify-between"><span>Day</span><span>&#9662;</span></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] font-bold mb-0.5 flex items-center gap-1">Model (Master Data) <span class="text-red-600">*</span> <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">1</span></div>
+                    <div class="border border-green-500 bg-green-50 rounded-lg px-2 py-1.5 font-bold flex justify-between"><span>025790002</span><span class="text-slate-400">&#10005;</span></div>
+                    <div class="text-[10px] font-extrabold text-green-700 mt-0.5">&#10003; SV061 • FC</div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div>
+                      <div class="text-[10px] font-bold mb-0.5 flex items-center gap-1">Job <span class="text-red-600">*</span> <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">2</span></div>
+                      <div class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white font-bold">3</div>
+                      <div class="text-[9.5px] text-slate-500 mt-0.5">1–9 (không 0 / 01–09)</div>
+                    </div>
+                    <div>
+                      <div class="text-[10px] font-bold mb-0.5">Supervisor <span class="text-red-600">*</span></div>
+                      <div class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white flex justify-between"><span>TAI</span><span>&#9662;</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-col gap-2">
+                  <div class="text-[10px] font-extrabold text-slate-500 uppercase">Pallet &amp; Số lượng</div>
+                  <div>
+                    <div class="text-[10px] font-bold mb-0.5 flex items-center gap-1">Dải Pallet Onhold <span class="text-red-600">*</span> <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">3</span></div>
+                    <div class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white">1-3</div>
+                    <div class="text-[9.5px] italic text-slate-500 mt-0.5">&#128161; Gõ số "1-3" tự thêm chữ A thành 1A, 2A, 3A</div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div>
+                      <div class="text-[10px] font-bold mb-0.5">Tổng SL (pcs) <span class="text-red-600">*</span></div>
+                      <div class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white font-bold">70</div>
+                    </div>
+                    <div>
+                      <div class="text-[10px] font-bold mb-0.5">SL / Pallet chẵn</div>
+                      <div class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white">30</div>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="inline-flex items-center gap-1 bg-blue-50 border border-blue-200 text-blue-800 font-bold px-2 py-0.5 rounded-lg text-[10.5px]">1A <span class="bg-white border border-blue-300 px-1.5 rounded text-slate-900">30</span></span>
+                    <span class="inline-flex items-center gap-1 bg-blue-50 border border-blue-200 text-blue-800 font-bold px-2 py-0.5 rounded-lg text-[10.5px]">2A <span class="bg-white border border-blue-300 px-1.5 rounded text-slate-900">30</span></span>
+                    <span class="inline-flex items-center gap-1 bg-blue-50 border border-blue-200 text-blue-800 font-bold px-2 py-0.5 rounded-lg text-[10.5px]">3A <span class="bg-white border border-blue-300 px-1.5 rounded text-slate-900">6</span></span>
+                  </div>
+                  <div class="bg-red-50 border border-red-200 text-red-700 rounded-lg px-2 py-1.5 text-[10.5px] font-bold flex items-center justify-between gap-1">
+                    <span>&#9888;&#65039; Đang thiếu 4 pcs. Kiểm tra Pallet lẻ!</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px] shrink-0">4</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="text-[11.5px] font-bold text-slate-500 text-center">Hình 2A: Chuẩn hóa Job, Auto thêm "A" &amp; Cảnh báo lệch SL</div>
+          </div>
+        </div>
+
+        <!-- 2.2 Autocomplete, Shortage, Tải ảnh song song & Tạo tiếp hồ sơ tương tự -->
+        <div class="pt-5 border-t border-dashed border-slate-300 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 m-0">2.2. Gợi ý Tên lỗi, Shortage, Tải ảnh song song &amp; Tạo tiếp tương tự</h3>
+            <ul class="flex flex-col gap-2.5 text-[13.5px] text-slate-800 list-none p-0 m-0">
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">5</span>
+                <div>
+                  <strong>Gợi ý Tên lỗi tự động (Autocomplete — Mới):</strong> Khi gõ <strong>từ 3 ký tự trở lên</strong> (VD: <code class="bg-slate-100 px-1 rounded text-xs">sho</code>), hệ thống tự hiển thị danh sách tên lỗi có sẵn trong Database để chạm chọn nhanh, tránh gõ sai chính tả.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">6</span>
+                <div>
+                  <strong>Cặp <code class="bg-slate-100 px-1 rounded text-xs">Shortage material</code> &amp; Thiếu số lượng lẻ:</strong> Khi chọn Category là <em>Shortage material</em>, mỗi dòng gồm cặp <strong>Tên lỗi + Part Number</strong>. Nếu chỉ thiếu vài máy, tick <strong>Thiếu số lượng lẻ</strong> để nhập SL thiếu &amp; danh sách <strong>SN (+ Thêm SN)</strong>.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">7</span>
+                <div>
+                  <strong>Tải ảnh song song siêu nhanh &amp; Onhold trên system:</strong> Chọn nhiều ảnh cùng lúc (≤ 10 MB/ảnh, giữ nguyên ảnh gốc), App tự <strong>tải song song</strong> kèm Progress Bar <strong>100% &#10003;</strong>. Nếu bấm <code>✕</code> xóa ảnh, hệ thống tự xóa file tạm. Tick <strong>Onhold trên system</strong> nếu không cần ảnh tờ Lot.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">8</span>
+                <div>
+                  <strong>Chống trùng lặp &amp; Tạo tiếp hồ sơ tương tự (Mới):</strong>
+                  <span class="block text-xs text-slate-600 mt-0.5">• Nếu trùng <strong>Model + Job + Line + trùng dải Pallet</strong>, App bật cảnh báo cho chọn <strong>Hủy bỏ</strong> hoặc <strong>Vẫn tạo mới</strong>. Nếu cùng Model + Job đang mở sẽ hỏi <strong>Gộp lỗi</strong>.</span>
+                  <span class="block text-xs text-slate-600 mt-0.5">• Sau khi lưu xong, màn hình <strong>giữ nguyên tại Tab Tạo mới</strong> và hiện nút xanh lá <strong>&#10133; Tạo tiếp hồ sơ tương tự</strong> ngay bên trên nút Xác nhận: bấm vào sẽ tự copy toàn bộ <em>Line, Ca, Model, Job, Sup, Category, PIC, Tên lỗi, Part, Action</em>, xóa trắng <em>Pallet, SL, Ảnh</em> và đưa con trỏ sẵn vào ô <strong>Dải Pallet</strong>.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Minh họa điện thoại 2B -->
+          <div class="lg:col-span-5 flex flex-col items-center gap-2">
+            <div class="phone-frame w-full max-w-[360px] bg-[#f2f2f7] border-[5px] border-slate-800 rounded-[26px] overflow-hidden shadow-xl text-xs">
+              <div class="p-2.5 flex flex-col gap-2">
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-col gap-2">
+                  <div class="text-[10px] font-extrabold text-slate-500 uppercase">Lỗi &amp; Phân loại</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div class="border border-slate-300 rounded-lg px-2 py-1 font-bold text-blue-700 bg-white">Shortage material &#9662;</div>
+                    <div class="border border-slate-300 rounded-lg px-2 py-1 bg-white">WH &#9662;</div>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 flex flex-col gap-1.5">
+                    <div class="text-[10px] font-bold flex items-center gap-1">Tên lỗi (gõ ≥ 3 ký tự hiện gợi ý) <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">5</span></div>
+                    <div class="border border-blue-500 rounded-lg px-2 py-1 bg-white font-semibold">sho</div>
+                    <div class="bg-white border border-blue-300 rounded-lg shadow-sm divide-y divide-slate-100 text-[10.5px]">
+                      <div class="px-2 py-1 bg-blue-50 text-blue-700 font-bold">Shortage floor head</div>
+                      <div class="px-2 py-1 text-slate-700">Shortage pole</div>
+                    </div>
+                    <div class="text-[10px] font-bold mt-0.5 flex items-center gap-1">Part Number <span class="text-red-600">*</span> <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">6</span></div>
+                    <div class="border border-slate-300 rounded-lg px-2 py-1 bg-white">460092001</div>
+                    <div class="flex items-center gap-1.5 text-[10.5px] font-bold text-amber-700">
+                      <span class="w-3.5 h-3.5 rounded bg-amber-600 text-white flex items-center justify-center text-[9px]">&#10003;</span>
+                      <span>Thiếu số lượng lẻ (SL: 2 pcs • SN2611001)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-col gap-1.5">
+                  <div class="text-[10px] font-extrabold text-slate-500 uppercase flex items-center justify-between">
+                    <span>Ảnh tờ Lot (Tải song song)</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">7</span>
+                  </div>
+                  <div class="bg-green-50 border border-green-200 rounded-lg px-2 py-1.5 flex flex-col gap-1">
+                    <div class="flex justify-between text-[10px] font-bold">
+                      <span>IMG_Lot_1.jpg (1.8 MB)</span>
+                      <span class="text-green-700">100% &#10003;</span>
+                    </div>
+                    <div class="h-1 w-full bg-green-600 rounded-full"></div>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 flex flex-col gap-1">
+                    <div class="flex justify-between text-[10px] font-bold">
+                      <span>IMG_Lot_2.jpg (2.3 MB)</span>
+                      <span class="text-blue-600">Đang tải 68%</span>
+                    </div>
+                    <div class="h-1 w-full bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full w-2/3 bg-blue-600 rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nút Clone mới hiện sau khi tạo xong -->
+                <div class="bg-green-600 text-white rounded-xl py-2 text-center font-extrabold text-[11.5px] shadow-sm flex items-center justify-center gap-1.5">
+                  <span>&#10133; Tạo tiếp hồ sơ tương tự</span>
+                  <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px] border border-white">8</span>
+                </div>
+                <div class="bg-blue-600 text-white rounded-xl py-2 text-center font-extrabold text-[11.5px]">Xác Nhận Tạo Onhold</div>
+              </div>
+            </div>
+            <div class="text-[11.5px] font-bold text-slate-500 text-center">Hình 2B: Autocomplete lỗi, Tải ảnh song song &amp; Tạo tiếp tương tự</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- MỤC 3: CẬP NHẬT REWORK & BÁO LỖI PHÁT SINH MỚI                        -->
+    <!-- ===================================================================== -->
+    <article id="muc3" class="print-card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm scroll-mt-20">
+      <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-black text-sm flex items-center justify-center shrink-0">3</span>
+          <h2 class="text-base sm:text-[17px] font-extrabold text-slate-900 m-0">Cập nhật Rework &amp; Báo lỗi phát sinh mới</h2>
+        </div>
+        <span class="text-[11px] font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">Cập nhật số lượng OK</span>
+      </div>
+
+      <div class="p-4 sm:p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 m-0">Các bước thao tác Rework trên Pallet</h3>
+            <ul class="flex flex-col gap-2.5 text-[13.5px] text-slate-800 list-none p-0 m-0">
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">1</span>
+                <div>
+                  <strong>Chọn chế độ Rework &amp; Nhập SL OK:</strong>
+                  <span class="block text-xs text-slate-600 mt-0.5">• <strong>Rework từng lỗi:</strong> Bấm nút <strong>Rework</strong> cạnh tên lỗi → nhập SL OK lần này (hoặc bấm <strong>Điền đủ</strong>). Có thể chia nhiều lượt <code class="bg-slate-100 px-1 rounded">L1, L2...</code>.</span>
+                  <span class="block text-xs text-slate-600 mt-0.5">• <strong>Rework tất cả:</strong> Khi Pallet tồn ≥ 2 lỗi, bấm nút xanh lá <strong>Rework tất cả</strong> (bên PHẢI) để đóng đồng loạt tất cả lỗi tồn.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">2</span>
+                <div>
+                  <strong>Đính kèm ảnh bằng chứng Rework (Bắt buộc):</strong> Chọn 1 hoặc nhiều ảnh (tải song song) và chờ tất cả thanh tiến trình đạt <strong>100% &#10003;</strong>.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">3</span>
+                <div>
+                  <strong>Khai báo lỗi phát sinh mới (nếu có):</strong> Nếu lúc sorting/rework phát hiện thêm lỗi khác, tick ô màu tím <strong>Phát sinh thêm lỗi mới lúc sorting/rework?</strong>.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">4</span>
+                <div>
+                  <strong>Ràng buộc SL &amp; SN Cụm lỗi phát sinh (Mới):</strong> Nhập <strong>Tên lỗi mới</strong>, <strong>SL lỗi (pcs)</strong> (không vượt quá tổng SL Pallet) và <strong>bắt buộc nhập đủ số SN tương ứng với SL phát sinh</strong>, kèm <strong>Ảnh lỗi thực tế</strong> (chờ 100%).
+                  <span class="block text-xs text-slate-600 mt-0.5">• <strong>2 cách nhập nhanh:</strong> Bấm <strong>+ Thêm SN</strong> từng ô HOẶC gõ liền nhiều SN cách nhau bằng dấu phẩy (VD: <code class="bg-slate-100 px-1 rounded">1,2,3,4,5</code>).</span>
+                  <span class="block text-xs text-slate-600 mt-0.5">• Nếu <strong>thiếu SN</strong>, <strong>dư SN</strong> hoặc có <strong>SN bị trùng</strong>, App sẽ hiện cảnh báo đỏ và khóa nút Xác Nhận (nhập đúng đủ thì khung cảnh báo tự ẩn sạch).</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">5</span>
+                <div>
+                  <strong>Thêm nhiều cụm lỗi &amp; Xác nhận:</strong> Nếu phát sinh nhiều loại lỗi mới, bấm <strong>+ Thêm cụm lỗi</strong> rồi bấm <strong>Xác Nhận Rework</strong>. Khi tất cả lỗi của Pallet xử lý xong và có ít nhất 1 lỗi bằng Rework, Pallet tự chuyển sang trạng thái <span class="px-1.5 py-0.5 rounded-full bg-green-100 text-green-700 font-extrabold text-[10px]">DONE</span>.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Minh họa điện thoại 3 -->
+          <div class="lg:col-span-5 flex flex-col items-center gap-2">
+            <div class="phone-frame w-full max-w-[360px] bg-[#f2f2f7] border-[5px] border-slate-800 rounded-[26px] overflow-hidden shadow-xl text-xs">
+              <div class="bg-white px-3 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                  <div class="font-extrabold text-[13px] text-slate-900">Rework • Pallet 1A</div>
+                  <div class="text-[10.5px] text-slate-500">Battery terminal misalignment (Còn 10/30 pcs)</div>
+                </div>
+                <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 font-bold flex items-center justify-center text-[10px]">&#10005;</span>
+              </div>
+              <div class="p-2.5 flex flex-col gap-2">
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-col gap-1.5">
+                  <div class="text-[10.5px] font-bold flex items-center gap-1">Số lượng đạt (OK) lần này <span class="text-red-600">*</span> <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">1</span></div>
+                  <div class="flex gap-1.5">
+                    <div class="flex-1 border border-slate-300 rounded-lg px-2 py-1.5 bg-white font-bold">10</div>
+                    <div class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 font-bold text-[11px]">Điền đủ</div>
+                  </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-col gap-1.5">
+                  <div class="text-[10.5px] font-bold flex items-center gap-1">Ảnh bằng chứng Rework <span class="text-red-600">*</span> <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">2</span></div>
+                  <div class="bg-green-50 border border-green-200 rounded-lg px-2 py-1.5 flex flex-col gap-1">
+                    <div class="flex justify-between text-[10px] font-bold">
+                      <span>IMG_RW_1A.jpg (2.0 MB)</span>
+                      <span class="text-green-700">100% &#10003;</span>
+                    </div>
+                    <div class="h-1 w-full bg-green-600 rounded-full"></div>
+                  </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-col gap-2">
+                  <div class="flex items-center gap-1.5 text-[11px] font-bold text-purple-700">
+                    <span class="w-3.5 h-3.5 rounded bg-purple-600 text-white flex items-center justify-center text-[9px]">&#10003;</span>
+                    <span>Phát sinh thêm lỗi mới lúc sorting/rework?</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">3</span>
+                  </div>
+                  <div class="bg-purple-50 border border-purple-300 rounded-xl p-2 flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between text-[10.5px] font-extrabold text-purple-700">
+                      <span class="inline-flex items-center gap-1">Cụm lỗi phát sinh #1 <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">4</span></span>
+                      <span>&#10005;</span>
+                    </div>
+                    <div class="border border-slate-300 rounded-lg px-2 py-1 bg-white">Scratched dust cup</div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <div class="border border-slate-300 rounded-lg px-2 py-1 bg-white">SL: 2 pcs</div>
+                      <div class="border border-slate-300 rounded-lg px-2 py-1 bg-white">SN01, SN02</div>
+                    </div>
+                    <div class="border border-dashed border-slate-400 bg-white rounded-lg py-1 text-center font-bold text-[10px]">+ Thêm SN (hoặc gõ: 1,2,3...)</div>
+                    <div class="bg-green-50 border border-green-200 rounded-lg px-2 py-1 flex justify-between text-[10px] font-bold">
+                      <span>IMG_NewDef.jpg</span>
+                      <span class="text-green-700">100% &#10003;</span>
+                    </div>
+                  </div>
+                  <div class="border border-dashed border-purple-400 bg-purple-50 text-purple-700 rounded-lg py-1 text-center font-bold text-[10.5px] flex items-center justify-center gap-1">
+                    <span>+ Thêm cụm lỗi</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">5</span>
+                  </div>
+                </div>
+
+                <div class="bg-green-600 text-white rounded-xl py-2 text-center font-extrabold text-[11.5px]">Xác Nhận Rework</div>
+              </div>
+            </div>
+            <div class="text-[11.5px] font-bold text-slate-500 text-center">Hình 3: Màn hình Rework kèm Cụm lỗi phát sinh &amp; SN</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- MỤC 4: RELEASE 1 PALLET & RELEASE HÀNG LOẠT NHIỀU PALLET (MỚI)        -->
+    <!-- ===================================================================== -->
+    <article id="muc4" class="print-card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm scroll-mt-20">
+      <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-black text-sm flex items-center justify-center shrink-0">4</span>
+          <h2 class="text-base sm:text-[17px] font-extrabold text-slate-900 m-0">Quy trình Release 1 Pallet &amp; Release hàng loạt nhiều Pallet</h2>
+        </div>
+        <span class="text-[11px] font-extrabold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full">System / Physical &amp; Bulk Release</span>
+      </div>
+
+      <div class="p-4 sm:p-5 flex flex-col gap-6">
+        <!-- 4.1 Release 1 Pallet -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 m-0">4.1. Release 1 Pallet (trong Cấp 2 Chi tiết Pallet)</h3>
+            <ul class="flex flex-col gap-2.5 text-[13.5px] text-slate-800 list-none p-0 m-0">
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">1</span>
+                <div>
+                  <strong>Chọn hình thức Release (bắt buộc chọn ít nhất 1):</strong>
+                  <span class="block text-xs text-slate-600 mt-0.5">• <strong>Release trên system:</strong> Đóng trên hệ thống, <strong>không bắt buộc</strong> tải ảnh.</span>
+                  <span class="block text-xs text-slate-600 mt-0.5">• <strong>Release physical:</strong> Đóng thực tế ngoài chuyền, <strong>bắt buộc</strong> đính kèm ảnh tờ Lot Release (chờ 100%).</span>
+                  <span class="block text-xs text-slate-600 mt-0.5"><em>(Có thể tick cùng lúc cả 2 ô; lỗi/Pallet đóng hoàn toàn bằng Release sẽ hiển thị nhãn xanh ngọc <span class="px-1.5 py-0.5 rounded-full bg-teal-100 text-teal-800 font-extrabold text-[10px]">RELEASE</span>).</em></span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">2</span>
+                <div>
+                  <strong>Chọn lỗi muốn Release:</strong> Pallet 1 lỗi tự chọn sẵn; Pallet ≥ 2 lỗi hiện danh sách checkbox để tích chọn đúng những lỗi cần Release (giữ nguyên các lỗi còn lại).
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">3</span>
+                <div>
+                  <strong>Tải ảnh (nếu tick Release physical) &amp; Ghi chú nhanh:</strong> Chờ ảnh tải đạt <strong>100% &#10003;</strong>, bấm nhanh lý do gợi ý (<em>QA duyệt xuất, Sorting OK 100%, Concession...</em>) rồi bấm <strong>Xác nhận Release</strong>.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Minh họa điện thoại 4A -->
+          <div class="lg:col-span-5 flex flex-col items-center gap-2">
+            <div class="phone-frame w-full max-w-[360px] bg-[#f2f2f7] border-[5px] border-slate-800 rounded-[26px] overflow-hidden shadow-xl text-xs">
+              <div class="bg-white px-3 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                  <div class="font-extrabold text-[13px] text-slate-900">Release Pallet 7A</div>
+                  <div class="text-[10.5px] text-slate-500">025790002 • Job 45 • 60 pcs</div>
+                </div>
+                <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 font-bold flex items-center justify-center text-[10px]">&#10005;</span>
+              </div>
+              <div class="p-2.5 flex flex-col gap-2">
+                <div class="text-[10.5px] font-bold flex items-center gap-1">Hình thức Release <span class="text-red-600">*</span> <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">1</span></div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <div class="bg-white border border-slate-300 rounded-xl p-2 flex items-start gap-1.5">
+                    <span class="w-3.5 h-3.5 mt-0.5 rounded border border-slate-400 bg-white shrink-0"></span>
+                    <div>
+                      <strong class="block text-[10.5px]">Release system</strong>
+                      <span class="text-[9px] text-slate-500">Không cần ảnh</span>
+                    </div>
+                  </div>
+                  <div class="bg-teal-50 border-2 border-teal-500 rounded-xl p-2 flex items-start gap-1.5">
+                    <span class="w-3.5 h-3.5 mt-0.5 rounded bg-teal-700 text-white flex items-center justify-center text-[9px] shrink-0">&#10003;</span>
+                    <div>
+                      <strong class="block text-[10.5px] text-teal-800">Release physical</strong>
+                      <span class="text-[9px] text-slate-600">Bắt buộc ảnh</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-col gap-1">
+                  <div class="text-[10.5px] font-bold flex items-center gap-1">Chọn lỗi muốn Release <span class="text-red-600">*</span> <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">2</span></div>
+                  <div class="flex justify-between items-center py-1 border-b border-dashed border-slate-200">
+                    <span class="inline-flex items-center gap-1.5 font-semibold"><span class="w-3.5 h-3.5 rounded bg-teal-700 text-white flex items-center justify-center text-[9px]">&#10003;</span> Shortage floor head</span>
+                    <strong class="text-teal-700">3 pcs</strong>
+                  </div>
+                  <div class="flex justify-between items-center py-1">
+                    <span class="inline-flex items-center gap-1.5 text-slate-500"><span class="w-3.5 h-3.5 rounded border border-slate-400"></span> Shortage pole</span>
+                    <strong class="text-slate-500">60 pcs</strong>
+                  </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between text-[10.5px] font-bold">
+                    <span>Ảnh &amp; Lý do Release</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">3</span>
+                  </div>
+                  <div class="bg-green-50 border border-green-200 rounded-lg px-2 py-1 flex justify-between text-[10px] font-bold">
+                    <span>IMG_Release.jpg</span>
+                    <span class="text-green-700">100% &#10003;</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1">
+                    <span class="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-300 text-blue-700 font-bold text-[9.5px]">QA duyệt xuất</span>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[9.5px]">Sorting OK 100%</span>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[9.5px]">Concession</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-1.5">
+                  <div class="bg-white border border-slate-300 rounded-xl py-1.5 text-center font-bold">Hủy</div>
+                  <div class="bg-green-600 text-white rounded-xl py-1.5 text-center font-extrabold">Xác nhận Release</div>
+                </div>
+              </div>
+            </div>
+            <div class="text-[11.5px] font-bold text-slate-500 text-center">Hình 4A: Release 1 Pallet (chọn hình thức &amp; chọn lỗi)</div>
+          </div>
+        </div>
+
+        <!-- 4.2 Release Hàng Loạt Nhiều Pallet theo Tên Lỗi (MỚI) -->
+        <div class="pt-5 border-t border-dashed border-slate-300 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 m-0">4.2. Release hàng loạt nhiều Pallet theo Tên lỗi</h3>
+              <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-extrabold text-[10px]">TÍNH NĂNG MỚI</span>
+            </div>
+            <ul class="flex flex-col gap-2.5 text-[13.5px] text-slate-800 list-none p-0 m-0">
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">4</span>
+                <div>
+                  <strong>Gõ Tên lỗi vào ô tìm kiếm (Cấp 1):</strong> Trong danh sách Pallet của hồ sơ, gõ tên lỗi cần giải phóng (VD: <code class="bg-slate-100 px-1 rounded text-xs">Shortage pole</code>). Hệ thống lọc ra tất cả Pallet đang dính lỗi đó.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">5</span>
+                <div>
+                  <strong>Bật chế độ "Release nhiều Pallet":</strong> Ngay dưới 2 tab <em>Onhold / Done</em>, góc bên phải sẽ xuất hiện ô tick <strong class="text-blue-600">[ ] Release nhiều Pallet</strong>.
+                  <span class="block text-xs text-slate-600 mt-0.5"><em>Lưu ý an toàn:</em> Thanh này <strong>chỉ xuất hiện khi bạn đang tìm theo Tên lỗi</strong> (nếu tìm theo Model hay số Pallet sẽ tự ẩn đi).</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">6</span>
+                <div>
+                  <strong>Tick chọn các Pallet:</strong> Sau khi bật, bên trái hiện ô <strong>Chọn tất cả</strong>, bên phải hiện nút <strong>&#10006; Hủy</strong> và nút xanh lá <strong>&#10003; Release X Pallet</strong>, đồng thời bên trái mỗi thẻ Pallet hiện ô checkbox để bạn chọn nhanh.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">7</span>
+                <div>
+                  <strong>Chỉ Release đúng Tên lỗi đang tìm:</strong> Bấm <strong>&#10003; Release X Pallet</strong> → chọn hình thức System/Physical và xác nhận. Hệ thống <strong>chỉ chuyển trạng thái Release cho đúng lỗi đang tìm kiếm</strong> trên các Pallet đã chọn (các lỗi khác vẫn giữ nguyên Onhold).
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Minh họa điện thoại 4B -->
+          <div class="lg:col-span-5 flex flex-col items-center gap-2">
+            <div class="phone-frame w-full max-w-[360px] bg-[#f2f2f7] border-[5px] border-slate-800 rounded-[26px] overflow-hidden shadow-xl text-xs">
+              <div class="bg-white px-3 py-2 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                  <div class="font-extrabold text-[13px] text-slate-900">025790002 • Job 45</div>
+                  <div class="text-[10px] text-slate-500">Đang lọc theo Tên lỗi</div>
+                </div>
+                <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 font-bold flex items-center justify-center text-[10px]">&#10005;</span>
+              </div>
+
+              <!-- Subbar cố định có thanh Bulk Release -->
+              <div class="bg-white px-2.5 py-2 border-b border-slate-200 flex flex-col gap-1.5">
+                <div class="border border-blue-500 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-900 flex items-center justify-between">
+                  <span>&#128269; Shortage pole</span>
+                  <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">4</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1 bg-slate-200 p-0.5 rounded-lg text-[10px] font-bold text-center">
+                  <div class="bg-white text-slate-900 rounded-md py-1 shadow-sm">Onhold (3)</div>
+                  <div class="text-slate-500 py-1">Done (0)</div>
+                </div>
+                <!-- Thanh điều khiển khi đã tick bật -->
+                <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between gap-1.5">
+                  <span class="inline-flex items-center gap-1 text-[10.5px] font-bold text-slate-800">
+                    <span class="w-3.5 h-3.5 rounded border border-slate-400 bg-white"></span>
+                    <span>Chọn tất cả</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9px]">5</span>
+                  </span>
+                  <div class="flex items-center gap-1">
+                    <span class="px-2 py-1 rounded-md bg-slate-200 text-slate-700 font-bold text-[10px]">&#10006; Hủy</span>
+                    <span class="px-2 py-1 rounded-md bg-green-600 text-white font-extrabold text-[10px] inline-flex items-center gap-1">
+                      <span>&#10003; Release 2 Pallet</span>
+                      <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9px] border border-white">7</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Danh sách thẻ Pallet có checkbox lề trái -->
+              <div class="p-2.5 flex flex-col gap-2">
+                <div class="bg-green-50 border border-green-400 rounded-xl p-2 flex items-start gap-2">
+                  <span class="w-4 h-4 mt-0.5 rounded bg-green-600 text-white flex items-center justify-center text-[10px] shrink-0">&#10003;</span>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center">
+                      <span class="font-extrabold">Pallet 1A <span class="px-1.5 py-0.2 rounded-full bg-blue-50 text-blue-700 text-[9px]">Job 45</span></span>
+                      <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded-full bg-red-100 text-red-700 font-extrabold text-[9px]">ONHOLD</span><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9px]">6</span></span>
+                    </div>
+                    <div class="text-[10.5px] text-slate-700 mt-0.5">&#9679; <strong>Shortage pole</strong> — Còn 30</div>
+                  </div>
+                </div>
+
+                <div class="bg-green-50 border border-green-400 rounded-xl p-2 flex items-start gap-2">
+                  <span class="w-4 h-4 mt-0.5 rounded bg-green-600 text-white flex items-center justify-center text-[10px] shrink-0">&#10003;</span>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center">
+                      <span class="font-extrabold">Pallet 2A <span class="px-1.5 py-0.2 rounded-full bg-blue-50 text-blue-700 text-[9px]">Job 45</span></span>
+                      <span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-extrabold text-[9px]">REWORK</span>
+                    </div>
+                    <div class="text-[10.5px] text-slate-700 mt-0.5">&#9679; <strong>Shortage pole</strong> — Còn 30</div>
+                  </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-2 flex items-start gap-2">
+                  <span class="w-4 h-4 mt-0.5 rounded border border-slate-400 bg-white shrink-0"></span>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center">
+                      <span class="font-extrabold">Pallet 3A <span class="px-1.5 py-0.2 rounded-full bg-blue-50 text-blue-700 text-[9px]">Job 45</span></span>
+                      <span class="px-1.5 py-0.5 rounded-full bg-red-100 text-red-700 font-extrabold text-[9px]">ONHOLD</span>
+                    </div>
+                    <div class="text-[10.5px] text-slate-600 mt-0.5">&#9679; Shortage pole — Còn 6</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="text-[11.5px] font-bold text-slate-500 text-center">Hình 4B: Tìm Tên lỗi ➔ Tick chọn nhiều Pallet ➔ Release hàng loạt</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- MỤC 5: TÁCH PALLET / GOM LỖI CHỜ REWORK & BÙ HÀNG OK                  -->
+    <!-- ===================================================================== -->
+    <article id="muc5" class="print-card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm scroll-mt-20">
+      <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-black text-sm flex items-center justify-center shrink-0">5</span>
+          <h2 class="text-base sm:text-[17px] font-extrabold text-slate-900 m-0">Tách Pallet / Gom lỗi chờ Rework &amp; Bù hàng OK</h2>
+        </div>
+        <span class="text-[11px] font-extrabold text-orange-800 bg-orange-50 border border-orange-200 px-2.5 py-1 rounded-full">Tách / Gom &amp; Bù hàng</span>
+      </div>
+
+      <div class="p-4 sm:p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 m-0">Các bước tách máy lỗi sang Pallet đích &amp; bù máy OK</h3>
+            <ul class="flex flex-col gap-2.5 text-[13.5px] text-slate-800 list-none p-0 m-0">
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">1</span>
+                <div>
+                  <strong>Bước 1 — Chuyển SN lỗi sang Pallet đích:</strong> Từ Chi tiết Pallet nguồn, bấm nút cam <strong>Tách Pallet / Gom lỗi &amp; Bù hàng</strong>. Chọn/nhập <strong>Pallet đích</strong> (có gợi ý các Pallet cùng Model), <strong>JOB đích</strong> (không nhập Job 0 / 01–09) và danh sách <strong>Số SN lỗi chuyển đi</strong> (bấm <strong>+ Thêm SN lỗi</strong> hoặc gõ cách dấu phẩy <code class="bg-slate-100 px-1 rounded text-xs">1,2,3,4,5</code>).
+                  <span class="block text-xs text-slate-600 mt-0.5"><em>Lưu ý:</em> Số lượng tách/bù được đếm theo <strong>số mã SN khác nhau</strong> — không nhập trùng SN (App sẽ báo cảnh báo đỏ và khóa nút xác nhận nếu có SN trùng).</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">2</span>
+                <div>
+                  <strong>Bước 2 — Bù hàng OK (tùy chọn):</strong> Nếu rút máy OK từ Pallet khác bù vào Pallet nguồn cho đủ kiện, tick <strong>Bước 2: Bù hàng OK từ Pallet khác</strong> → nhập <strong>Pallet bù hàng</strong>, <strong>Job hàng bù</strong> và danh sách <strong>Số SN OK bù vào</strong> (không trùng SN).
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">3</span>
+                <div>
+                  <strong>Kiểm tra khung "Dự kiến sau khi Tách" &amp; Xác nhận:</strong> Luôn đối chiếu số pcs trừ ở Pallet nguồn, số pcs cộng sang Pallet đích (tự tạo Onhold mới nếu Pallet đích chưa có) và số pcs trừ ở Pallet bù hàng trước khi bấm <strong>Xác nhận Tách</strong>.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col items-center gap-2">
+            <div class="phone-frame w-full max-w-[360px] bg-[#f2f2f7] border-[5px] border-slate-800 rounded-[26px] overflow-hidden shadow-xl text-xs">
+              <div class="bg-white px-3 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                  <div class="font-extrabold text-[13px] text-slate-900">Tách Pallet • 8A</div>
+                  <div class="text-[10.5px] text-slate-500">025790009 • Job PP • Hiện có 48 pcs</div>
+                </div>
+                <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 font-bold flex items-center justify-center text-[10px]">&#10005;</span>
+              </div>
+              <div class="p-2.5 flex flex-col gap-2">
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-col gap-1.5">
+                  <div class="text-[10px] font-extrabold text-slate-500 uppercase flex items-center justify-between">
+                    <span>Bước 1: Chuyển SN lỗi sang Pallet đích</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">1</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div class="border border-slate-300 rounded-lg px-2 py-1 bg-white">Đích: <strong>12A</strong></div>
+                    <div class="border border-slate-300 rounded-lg px-2 py-1 bg-white">Job: <strong>PP</strong></div>
+                  </div>
+                  <div class="border border-slate-300 rounded-lg px-2 py-1 bg-white font-semibold">SN01, SN02, SN03</div>
+                  <div class="border border-dashed border-slate-400 bg-white rounded-lg py-1 text-center font-bold text-[10px]">+ Thêm SN lỗi</div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-green-700">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-green-600 text-white flex items-center justify-center text-[9px]">&#10003;</span> Bước 2: Bù hàng OK từ Pallet khác</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">2</span>
+                  </div>
+                  <div class="border border-slate-300 rounded-lg px-2 py-1 bg-white">Plt <strong>12A</strong> • OK01, OK02, OK03</div>
+                </div>
+
+                <div class="bg-orange-50 border border-orange-200 text-orange-900 rounded-xl p-2 text-[10.5px] leading-relaxed">
+                  <div class="font-extrabold flex items-center justify-between">
+                    <span>Dự kiến sau khi Tách:</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">3</span>
+                  </div>
+                  • Pallet nguồn <strong>8A</strong>: 48 &minus; 3 lỗi + 3 OK = <strong>48 pcs</strong><br />
+                  • Pallet đích <strong>12A</strong> (PP): <strong>+3 pcs lỗi</strong><br />
+                  • Pallet bù <strong>12A</strong> (PP): <strong>&minus;3 pcs OK</strong>
+                </div>
+
+                <div class="grid grid-cols-2 gap-1.5">
+                  <div class="bg-white border border-slate-300 rounded-xl py-1.5 text-center font-bold">Hủy</div>
+                  <div class="bg-blue-600 text-white rounded-xl py-1.5 text-center font-extrabold">Xác nhận Tách</div>
+                </div>
+              </div>
+            </div>
+            <div class="text-[11.5px] font-bold text-slate-500 text-center">Hình 5: Tách Pallet / Gom lỗi &amp; Bù hàng OK kèm dự kiến số lượng</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================================================================== -->
+    <!-- MỤC 6: TAB THỐNG KÊ POWER BI (MỞ CHO TẤT CẢ IPQC)                     -->
+    <!-- ===================================================================== -->
+    <article id="muc6" class="print-card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm scroll-mt-20">
+      <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-slate-900 text-amber-400 font-black text-sm flex items-center justify-center shrink-0">6</span>
+          <h2 class="text-base sm:text-[17px] font-extrabold text-slate-900 m-0">Tab Thống Kê BI (Power BI Analytics)</h2>
+        </div>
+        <span class="text-[11px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">Tất cả IPQC &amp; Admin</span>
+      </div>
+
+      <div class="p-4 sm:p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 m-0">Tra cứu số liệu, Lọc chéo biểu đồ &amp; Xuất CSV</h3>
+            <ul class="flex flex-col gap-2.5 text-[13.5px] text-slate-800 list-none p-0 m-0">
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">1</span>
+                <div>
+                  <strong>Bộ lọc đa chiều &amp; Tìm đa từ khóa:</strong> Lọc nhanh theo 5 mốc thời gian (<em>Tất cả, Hôm nay, 7 ngày, Tháng, Ngày...</em>), chọn <strong>Ca, Model, Job, Tên lỗi</strong> hoặc gõ nhiều từ khóa cùng lúc (VD: <code class="bg-slate-100 px-1 rounded text-xs">025790009 8A</code>).
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">2</span>
+                <div>
+                  <strong>Lọc chéo (Cross-filtering) giống Power BI:</strong> Chạm trực tiếp vào <strong>1 lát biểu đồ Tròn</strong>, <strong>1 thanh lỗi trong Top Lỗi</strong>, <strong>1 mốc Aging (&lt;24h / 1–3 ngày / &gt;3 ngày)</strong> hoặc <strong>1 cột Ngày</strong> để tự động lọc toàn bộ KPI và bảng bên dưới. Bấm nút <strong>&#10530;</strong> ở góc biểu đồ để phóng to toàn màn hình.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-5 h-5 mt-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0 shadow-sm">3</span>
+                <div>
+                  <strong>Xem chi tiết &amp; Xuất CSV chuẩn Excel:</strong> Chạm vào 1 dòng <strong>Model / Job</strong> để xem ngay danh sách Pallet và bấm <em>Mở xử lý bên Tab Rework</em>. Bấm nút vàng <strong>Xuất CSV</strong> ở góc trên để tải đúng dữ liệu đang lọc (hỗ trợ xuống dòng <code class="bg-slate-100 px-1 rounded text-xs">\n</code> gọn ngay trong 1 ô Excel, không lỗi tiếng Việt).
+                </div>
+              </li>
+            </ul>
+            <div class="bg-blue-50 border border-blue-200 border-l-4 border-l-blue-600 rounded-xl px-3 py-2 text-xs text-blue-950">
+              <strong>Tự thích ứng Điện thoại &amp; Máy tính:</strong> Trên điện thoại giao diện co gọn không cần kéo ngang; khi mở Tab Thống kê trên máy tính sẽ tự bung rộng toàn màn hình (các tab Rework / Tạo mới vẫn giữ khung gọn như cũ).
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col items-center gap-2">
+            <div class="phone-frame w-full max-w-[360px] bg-[#f3f2f1] border-[5px] border-slate-800 rounded-[26px] overflow-hidden shadow-xl text-xs">
+              <div class="bg-[#252423] text-white px-3 py-2 border-b-2 border-[#f2c811] flex items-center justify-between gap-2">
+                <div class="font-extrabold text-[12px]">&#128202; IPQC Thống Kê BI</div>
+                <span class="px-2 py-0.5 rounded bg-[#f2c811] text-[#252423] font-extrabold text-[10px] inline-flex items-center gap-1">Xuất CSV <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-rose-600 text-white text-[9px]">3</span></span>
+              </div>
+              <div class="p-2.5 flex flex-col gap-2">
+                <div class="bg-white border border-slate-200 rounded-xl p-2 flex flex-col gap-1.5">
+                  <div class="flex justify-between items-center text-[10px] font-bold text-slate-500">
+                    <span>BỘ LỌC THỐNG KÊ</span>
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">1</span>
+                  </div>
+                  <div class="grid grid-cols-5 gap-1 text-[9px] font-bold text-center">
+                    <span class="bg-[#252423] text-[#f2c811] rounded py-1">Tất cả</span>
+                    <span class="border border-slate-300 rounded py-1">Hôm nay</span>
+                    <span class="border border-slate-300 rounded py-1">7 ngày</span>
+                    <span class="border border-slate-300 rounded py-1">Tháng</span>
+                    <span class="border border-slate-300 rounded py-1">Ngày...</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1 text-[10px]">
+                    <div class="border border-slate-300 rounded px-1.5 py-1">Ca &#9662;</div>
+                    <div class="border border-slate-300 rounded px-1.5 py-1">Model &#9662;</div>
+                    <div class="border border-slate-300 rounded px-1.5 py-1">Job &#9662;</div>
+                    <div class="border border-slate-300 rounded px-1.5 py-1">Tên lỗi &#9662;</div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <div class="bg-white border border-slate-200 border-t-2 border-t-blue-500 rounded-lg p-2">
+                    <div class="text-[9px] font-bold text-slate-500">TỔNG ONHOLD</div>
+                    <div class="text-sm font-black text-slate-900">1,280</div>
+                  </div>
+                  <div class="bg-white border border-slate-200 border-t-2 border-t-red-600 rounded-lg p-2">
+                    <div class="text-[9px] font-bold text-slate-500">CÒN TỒN</div>
+                    <div class="text-sm font-black text-red-600">342</div>
+                  </div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-2 flex items-center justify-between">
+                  <div>
+                    <div class="font-extrabold text-[11px] text-slate-900">Biểu đồ Tròn &amp; Top Lỗi</div>
+                    <div class="text-[10px] text-slate-500">Chạm trực tiếp để lọc chéo • Phóng to &#10530;</div>
+                  </div>
+                  <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-white font-black text-[9.5px]">2</span>
+                </div>
+              </div>
+              <div class="bg-white border-t border-slate-200 grid grid-cols-3 py-1.5 text-center text-[10px] font-bold">
+                <div class="text-slate-500">&#128295; Rework</div>
+                <div class="text-slate-500">&#10133; Tạo mới</div>
+                <div class="text-blue-600">&#128202; Thống kê</div>
+              </div>
+            </div>
+            <div class="text-[11.5px] font-bold text-slate-500 text-center">Hình 6: Tab Thống kê Power BI tối ưu cho Mobile &amp; Desktop</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      // Xử lý nút In / Lưu PDF
+      var btnPrint = document.getElementById("btnPrintGuide");
+      if (btnPrint) {
+        btnPrint.addEventListener("click", function () {
+          try {
+            window.print();
+          } catch (err) {
+            console.error("Print error:", err);
+          }
+        });
+      }
+
+      // Xử lý nút Về App (đóng tab nếu mở từ App, hoặc quay về index.html)
+      var btnBack = document.getElementById("btnBackToApp");
+      if (btnBack) {
+        btnBack.addEventListener("click", function () {
+          try {
+            if (window.opener && !window.opener.closed) {
+              window.close();
+              return;
+            }
+            if (window.history.length > 1 && document.referrer) {
+              window.history.back();
+              return;
+            }
+            window.location.href = "index.html";
+          } catch (err) {
+            window.location.href = "index.html";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
