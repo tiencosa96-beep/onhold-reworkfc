@@ -1,0 +1,16 @@
+name = "onhold-reworkfc-d1"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api", "/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ipqc-onhold-db"
+database_id = "a3becd10-19f9-48fc-8448-79115e0f6b78"
+
+[vars]
+API_KEY = "IPQC2026"
