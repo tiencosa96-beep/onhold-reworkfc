@@ -13,11 +13,11 @@
   const AUTO_SYNC_INTERVAL_MS = 15000;
   const AUTO_SYNC_MIN_GAP_MS = 4000;
 
-  const DEFAULT_BRIDGE_URL = "https://script.google.com/macros/s/AKfycbx-za2f9cEf5qKXJ2DED2Onsg6gfK0HoNa19F5tElmSM3wcB232RB3RbOGIqVEf65ACKw/exec";
+  const DEFAULT_BRIDGE_URL = "https://script.google.com/macros/s/AKfycbx1pAkK1pzaymVNhEScOLavh7Tyd7dFK8I5C79YFXRWqidJJi78Vjl-0QNpr-PceRzhVw/exec";
   const DEFAULT_BRIDGE_API_KEY = "IPQC2026";
   const DEFAULT_D1_API_URL = (typeof location !== "undefined" && /^https?:/i.test(location.protocol) && location.hostname !== "localhost" && location.hostname !== "127.0.0.1")
     ? (location.origin + "/api")
-    : "https://onhold-reworkfc.tiencosa96.workers.dev/api";
+    : "https://onhold-reworkfc-d1.tiencosa96.workers.dev/api";
 
   // Nhóm lệnh thao tác dữ liệu SQL -> gửi trực tiếp sang Cloudflare Worker + D1 (< 100 ms)
   // Nhóm lệnh ảnh Drive & Excel SharePoint (UPLOAD_*, COMMIT_FILES, DELETE_FILE, TEST, BACKUP_NOW, SYNC_FROM_LOGFILE) -> giữ nguyên qua Google Apps Script
